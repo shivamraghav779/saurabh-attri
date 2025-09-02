@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurabh Attri - A Professional Heartbreak Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        .desk-container {
+            position: relative;
+            min-height: 100vh;
+            background: 
+                linear-gradient(45deg, rgba(236, 240, 241, 0.8) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(236, 240, 241, 0.8) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(236, 240, 241, 0.8) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(236, 240, 241, 0.8) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .desk-surface {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: 
+                linear-gradient(135deg, #ffffff 0%, #f1f2f6 100%);
+            border-radius: 0 0 20px 20px;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .heartbreak-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .broken-heart {
+            font-size: 4rem;
+            color: #95a5a6;
+            margin-bottom: 20px;
+            animation: heartbeat 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .heartbreak-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #34495e;
+            position: relative;
+        }
+
+        .heartbreak-header h1::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: #bdc3c7;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .heartbreak-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .departure-notice {
+            display: inline-block;
+            padding: 15px 30px;
+            background: rgba(52, 73, 94, 0.1);
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            color: #34495e;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .departure-notice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .departure-notice:hover::before {
+            left: 100%;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .memory-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 
+                0 5px 15px rgba(0,0,0,0.08),
+                0 1px 5px rgba(0,0,0,0.05);
+            border: 1px solid #ecf0f1;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #95a5a6, #bdc3c7);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .memory-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 30px rgba(0,0,0,0.12),
+                0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .memory-card.expanded {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.05);
+            z-index: 1000;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            background: rgba(149, 165, 166, 0.1);
+            color: #34495e;
+        }
+
+        .card-title {
+            flex: 1;
+        }
+
+        .card-title h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .card-content {
+            line-height: 1.7;
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+
+        .emotional-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            background: rgba(52, 73, 94, 0.1);
+            color: #34495e;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #ecf0f1;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: rgba(52, 73, 94, 0.15);
+            transform: scale(1.05);
+        }
+
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #bdc3c7;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 60px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #95a5a6;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .new-love-section {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.05) 0%, rgba(26, 188, 156, 0.05) 100%);
+            border: 2px solid rgba(46, 204, 113, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .new-love-section::before {
+            content: '💚';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .love-letter {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid #2ecc71;
+            font-style: italic;
+            position: relative;
+        }
+
+        .love-letter::before {
+            content: '"';
+            font-size: 3rem;
+            color: rgba(46, 204, 113, 0.3);
+            position: absolute;
+            top: -5px;
+            left: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #7f8c8d;
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(52, 73, 94, 0.8);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .paper-stack {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 80px;
+        }
+
+        .paper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            border: 1px solid #ecf0f1;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .paper:nth-child(1) { transform: rotate(2deg) translate(2px, 2px); }
+        .paper:nth-child(2) { transform: rotate(-1deg) translate(-1px, 1px); }
+        .paper:nth-child(3) { transform: rotate(1deg); }
+
+        .coffee-stain {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 69, 19, 0.2) 0%, transparent 70%);
+        }
+
+        @media (max-width: 768px) {
+            .heartbreak-header h1 {
+                font-size: 2rem;
+            }
+            
+            .memory-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .memory-card.expanded {
+                max-width: 95%;
+                max-height: 90vh;
+            }
+            
+            .desk-surface {
+                width: 95%;
+                padding: 20px 15px;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .typing-text {
+            overflow: hidden;
+            border-right: 2px solid #34495e;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #34495e }
+        }
+    </style>
+</head>
+<body>
+    <div class="desk-container">
+        <div class="desk-surface">
+            <div class="paper-stack">
+                <div class="paper"></div>
+                <div class="paper"></div>
+                <div class="paper"></div>
+            </div>
+            <div class="coffee-stain"></div>
+
+            <div class="heartbreak-header">
+                <div class="broken-heart">💔</div>
+                <h1>Saurabh Attri</h1>
+                <p class="heartbreak-subtitle typing-text">When 5.5 years of love wasn't enough...</p>
+                <div class="departure-notice">
+                    Notice Period: The Final Chapter
+                </div>
+            </div>
+
+            <div class="memory-grid" id="memoryGrid">
+                <!-- Memory cards will be inserted here -->
+            </div>
+
+            <div class="new-love-section fade-in">
+                <h2 style="color: #27ae60; margin-bottom: 20px;">Ready for a New Beginning 💚</h2>
+                <div class="love-letter">
+                    <p>Dear Future Company,</p>
+                    <p>I've learned what it means to give my all, to grow through challenges, and to lead with passion. My heart is ready to love again - to build, to innovate, to create magic with a team that values dedication and dreams.</p>
+                    <p style="text-align: right; margin-top: 15px;">With hope and excitement,<br><strong>Saurabh</strong></p>
+                </div>
+                <p style="color: #7f8c8d; font-style: italic;">Looking for a Product Manager position where loyalty meets innovation</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        const heartbreakStory = [
+            {
+                icon: '🎯',
+                title: 'The Beginning of Us',
+                subtitle: 'When dreams aligned perfectly',
+                content: 'Started as a Strategic Business Analyst, full of hopes and ambitions. You promised growth, learning, and a future together. I believed in us.',
+                timeline: [
+                    'First day butterflies - so excited to be part of your world',
+                    'Late nights felt like love - working extra hours with a smile',
+                    'Every project was our project - your success was my happiness'
+                ],
+                tags: ['First Love', 'Business Analysis', 'Pure Dedication', 'Endless Hope']
+            },
+            {
+                icon: '🚀',
+                title: 'Growing Together',
+                subtitle: 'The golden years of our relationship',
+                content: 'Led the Code LLM Portal project with a team of 7. We were unstoppable then - building AI-powered solutions that seemed impossible. Remember how proud we both were?',
+                timeline: [
+                    'Managed 7 brilliant minds - felt like conducting a symphony',
+                    'Integrated Granite & LLaMA 3.1 - you said I was your tech wizard',
+                    '60% faster query resolution - we celebrated like we conquered the world'
+                ],
+                tags: ['Team Leadership', 'AI Innovation', 'Angular & Node.js', 'Shared Victory']
+            },
+            {
+                icon: '📱',
+                title: 'Our Biggest Adventure',
+                subtitle: 'BYOD Platform - when we dreamed the biggest',
+                content: 'Leading 13 people through the most ambitious project. Multi-tenant architecture, restaurant management, the works. I gave you everything I had.',
+                timeline: [
+                    '13-member team - biggest responsibility you ever trusted me with',
+                    'GameMaster Application - automated scheduling felt like magic',
+                    '200+ establishments served - we touched so many lives together'
+                ],
+                tags: ['PHP & Python', 'React & Flutter', 'Multi-tenant Love', '45% Efficiency Gain']
+            },
+            {
+                icon: '⚡',
+                title: 'The Automation Romance',
+                subtitle: 'When workflows flowed like poetry',
+                content: 'Workflow automation systems - triggers, webhooks, cron jobs. I automated everything I could, hoping to make your life easier, our future brighter.',
+                timeline: [
+                    'Webhook triggers - listening to every whisper of data',
+                    'Seamless integrations - connecting all your scattered dreams',
+                    '70% manual effort reduced - I worked so you could rest'
+                ],
+                tags: ['Process Optimization', 'FastAPI Magic', 'Third-party Harmony', 'Automation Poetry']
+            },
+            {
+                icon: '🏆',
+                title: 'When You Appreciated Me',
+                subtitle: 'The awards that meant everything',
+                content: 'Performance bonuses, out-of-turn appraisals, recognition for exceeding metrics. Those were the days when I felt truly valued, truly loved.',
+                timeline: [
+                    'Performance bonus - you noticed my sleepless nights',
+                    'Out-of-turn appraisal - you said I deserved better, faster',
+                    'Innovation awards - my ideas mattered to you then'
+                ],
+                tags: ['Recognition', 'Excellence', 'Innovation Rewards', 'Mutual Respect']
+            },
+            {
+                icon: '🛒',
+                title: 'E-commerce Adventures',
+                subtitle: 'Building digital love stories',
+                content: 'Magento platforms, B2B distributions, pet food deliveries across continents. Each project was a love letter to efficiency and user experience.',
+                timeline: [
+                    'Pest chemicals distribution - USA & Canada expansion',
+                    'Furniture e-commerce - Ireland & UK market optimization',
+                    'Petmate platform - US & European delivery excellence'
+                ],
+                tags: ['Cross-border Commerce', 'Supply Chain Optimization', 'Magento Mastery', 'Global Impact']
+            },
+            {
+                icon: '📊',
+                title: 'The Data-Driven Romance',
+                subtitle: 'When numbers told our story',
+                content: 'Analytics, KPIs, A/B testing - I learned to speak your language of data. Every metric was a promise, every insight a gift to our shared future.',
+                timeline: [
+                    'User research deep dives - understanding your customers like family',
+                    'KPI tracking mastery - measuring our success together',
+                    'Data-driven decisions - logic wrapped in emotional intelligence'
+                ],
+                tags: ['Analytics Expertise', 'User Research', 'KPI Mastery', 'Decision Science']
+            },
+            {
+                icon: '💔',
+                title: 'The Growing Distance',
+                subtitle: 'When love started feeling one-sided',
+                content: '5.5 years of giving my best, staying late, pushing boundaries. But lately, it feels like I\'m the only one still fighting for us. My growth feels stagnant, my contributions taken for granted.',
+                timeline: [
+                    'Same responsibilities, same recognition - where\'s the growth?',
+                    'Ideas shot down - my innovation no longer welcomed?',
+                    'Promises broken - that promotion, that raise, that future together'
+                ],
+                tags: ['Stagnation', 'Unrecognized Potential', 'Broken Promises', 'Growing Apart']
+            },
+            {
+                icon: '🎭',
+                title: 'The Transition Pain',
+                subtitle: 'From Business Analyst to Product Manager',
+                content: 'I evolved, I grew, I transformed myself into a Product Manager. But you still see me as who I was, not who I\'ve become. The role I deserve feels forever out of reach.',
+                timeline: [
+                    'Strategic thinking developed - beyond just analysis now',
+                    'Product vision clear - I see the bigger picture',
+                    'Leadership proven - teams trust and follow my guidance'
+                ],
+                tags: ['Evolution', 'Product Strategy', 'Vision Development', 'Leadership Growth']
+            }
+        ];
+
+        class HeartbreakPortfolio {
+            constructor() {
+                this.expandedCard = null;
+                this.init();
+            }
+
+            init() {
+                this.renderMemories();
+                this.setupAnimations();
+                this.setupEventListeners();
+            }
+
+            renderMemories() {
+                const container = document.getElementById('memoryGrid');
+                
+                heartbreakStory.forEach((memory, index) => {
+                    const card = this.createMemoryCard(memory, index);
+                    container.appendChild(card);
+                });
+            }
+
+            createMemoryCard(memory, index) {
+                const card = document.createElement('div');
+                card.className = 'memory-card fade-in';
+                card.dataset.index = index;
+                card.style.animationDelay = `${index * 0.1}s`;
+
+                let timelineHTML = '';
+                if (memory.timeline) {
+                    timelineHTML = `
+                        <div class="timeline">
+                            ${memory.timeline.map(item => `
+                                <div class="timeline-item">
+                                    <p>${item}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <button class="close-btn">&times;</button>
+                    <div class="card-header">
+                        <div class="card-icon">
+                            ${memory.icon}
+                        </div>
+                        <div class="card-title">
+                            <h3>${memory.title}</h3>
+                            <div class="card-subtitle">${memory.subtitle}</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>${memory.content}</p>
+                        ${timelineHTML}
+                    </div>
+                    <div class="emotional-tags">
+                        ${memory.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                `;
+
+                card.addEventListener('click', (e) => this.handleCardClick(e, card));
+                
+                return card;
+            }
+
+            handleCardClick(e, card) {
+                if (e.target.classList.contains('close-btn')) {
+                    this.closeCard();
+                    return;
+                }
+
+                if (this.expandedCard === card) {
+                    this.closeCard();
+                    return;
+                }
+
+                this.expandCard(card);
+            }
+
+            expandCard(card) {
+                if (this.expandedCard) {
+                    this.closeCard();
+                }
+
+                this.expandedCard = card;
+                card.classList.add('expanded');
+                card.querySelector('.close-btn').style.display = 'block';
+                
+                const overlay = document.getElementById('overlay');
+                overlay.classList.add('visible');
+                
+                document.body.style.overflow = 'hidden';
+            }
+
+            closeCard() {
+                if (!this.expandedCard) return;
+
+                this.expandedCard.classList.remove('expanded');
+                this.expandedCard.querySelector('.close-btn').style.display = 'none';
+                this.expandedCard = null;
+
+                const overlay = document.getElementById('overlay');
+                overlay.classList.remove('visible');
+                
+                document.body.style.overflow = 'auto';
+            }
+
+            setupAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+
+            setupEventListeners() {
+                document.getElementById('overlay').addEventListener('click', () => {
+                    this.closeCard();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeCard();
+                    }
+                });
+            }
+        }
+
+        // Initialize the heartbreak portfolio
+        const portfolio = new HeartbreakPortfolio();
+
+        // Add some emotional touches
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const typingText = document.querySelector('.typing-text');
+                if (typingText) {
+                    typingText.style.width = typingText.scrollWidth + 'px';
+                }
+            }, 100);
+        });
+
+        // Easter egg: console message
+        console.log('💔 Sometimes the hardest part of leaving is knowing you gave your all...');
+        console.log('💚 But every ending is a new beginning. Ready for the next chapter!');
+    </script>
+</body>
+</html>
